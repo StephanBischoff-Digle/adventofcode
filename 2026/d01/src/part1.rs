@@ -38,3 +38,22 @@ impl Solver for Part1 {
         Ok(result)
     }
 }
+
+#[cfg(test)]
+mod test {
+    use crate::common::Solver;
+
+    use super::Part1;
+
+    const INPUT: &'static str =
+        "57\n57\n55\n57\n76\n78\n57\n45\n43\n78\n43\n76\n43\n78\n57\n45\n57\n76\n43\n43\n76\n";
+
+    #[test]
+    fn testcase() {
+        let expectation = 186276;
+        let result = Part1::solve(INPUT);
+
+        assert!(result.is_ok());
+        assert_eq!(expectation, result.unwrap());
+    }
+}
