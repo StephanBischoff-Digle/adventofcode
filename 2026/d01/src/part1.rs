@@ -20,9 +20,9 @@ impl Solver for Part1 {
         }
 
         // Insert into the priority queue in O(n)
-        let mut prio_q: BinaryHeap<Reverse<(i32, &&str)>> = BinaryHeap::with_capacity(4);
-        for (k, v) in histogram.iter() {
-            prio_q.push(Reverse((*v, k)));
+        let mut prio_q: BinaryHeap<Reverse<(i32, &str)>> = BinaryHeap::with_capacity(4);
+        for (k, v) in histogram.into_iter() {
+            prio_q.push(Reverse((v, k)));
 
             if prio_q.len() > 3 {
                 prio_q.pop();
