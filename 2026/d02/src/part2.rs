@@ -28,15 +28,12 @@ impl Solver for Part2 {
 
         debug!("waypoints: {:?}", acc);
 
-        let waypoints = WaypointIterator::new(&input.trim());
+        let waypoints = WaypointIterator::new(input.trim());
         let mut sum = 0;
 
         for point in waypoints {
             sum += point.transition_distance;
-            sum += acc
-                .get(&point.next_waypoint)
-                .and_then(|n| Some((n - 1) * 6))
-                .unwrap();
+            sum += acc.get(&point.next_waypoint).map(|n| (n - 1) * 6).unwrap();
             if point.next_waypoint == 'r' {
                 sum -= 6;
             }
