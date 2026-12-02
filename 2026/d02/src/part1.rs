@@ -15,3 +15,16 @@ impl Solver for Part1 {
         Ok(initial_move + distance)
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn examples() {
+        assert_eq!(Part1::solve("obbvb").unwrap(), 16);
+        assert_eq!(Part1::solve("roygbv").unwrap(), 11);
+        assert_eq!(Part1::solve("vbgyor").unwrap(), 30);
+        assert_eq!(Part1::solve("vvvvvv").unwrap(), 35);
+    }
+}

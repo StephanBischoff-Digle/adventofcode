@@ -76,3 +76,16 @@ impl std::iter::Iterator for WaypointIterator {
         Some(next)
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn examples() {
+        assert_eq!(Part2::solve("rybryb").unwrap(), 32);
+        assert_eq!(Part2::solve("vrvbvg").unwrap(), 33);
+        assert_eq!(Part2::solve("groovyyoyo").unwrap(), 55);
+        assert_eq!(Part2::solve("roygbvroygbvroygbv").unwrap(), 103);
+    }
+}
