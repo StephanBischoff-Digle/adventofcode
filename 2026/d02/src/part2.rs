@@ -1,27 +1,14 @@
-use crate::common::Solver;
+use crate::common::{Solver, waypoint_transitions};
 
 use std::collections::{HashMap, HashSet};
 use tracing::{debug, instrument};
 
 pub struct Part2;
 
-#[instrument]
-fn waypoint_transitions(a: char, b: char) -> u64 {
-    let stick: &'static str = "roygbvroygbv";
-
-    let idx_a = stick.find(a).expect("Failed to find waypoint");
-    let idx_b = 1 + stick[(idx_a + 1)..]
-        .find(b)
-        .expect("Failed to find waypoint {b}");
-
-    idx_b as u64
-}
-
 impl Solver for Part2 {
     #[instrument(skip(input))]
     fn solve(input: &str) -> std::io::Result<u64> {
         let mut acc = HashMap::new();
-        acc.insert('r', 1u64);
         for c in input.trim().chars() {
             acc.entry(c).and_modify(|v| *v += 1).or_insert(1);
         }
@@ -34,9 +21,6 @@ impl Solver for Part2 {
         for point in waypoints {
             sum += point.transition_distance;
             sum += acc.get(&point.next_waypoint).map(|n| (n - 1) * 6).unwrap();
-            if point.next_waypoint == 'r' {
-                sum -= 6;
-            }
         }
 
         Ok(sum)
