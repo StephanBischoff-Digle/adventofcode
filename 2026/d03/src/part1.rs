@@ -13,7 +13,6 @@ pub struct Part1;
 impl Solver for Part1 {
     fn solve(input: &str) -> std::io::Result<u64> {
         let map: Vec<Vec<char>> = input
-            .trim()
             .split_whitespace()
             .map(|line| line.chars().collect::<Vec<char>>())
             .collect();

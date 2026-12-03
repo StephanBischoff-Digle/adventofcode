@@ -14,7 +14,6 @@ impl Solver for Part2 {
         // This is all the same as Part1. The computation happens in the Kernel.
 
         let map: Vec<Vec<char>> = input
-            .trim()
             .split_whitespace()
             .map(|line| line.chars().collect::<Vec<char>>())
             .collect();
