@@ -5,6 +5,7 @@ use crate::common::Solver;
 pub struct Part1;
 
 impl Solver for Part1 {
+    #[instrument(skip(input))]
     fn solve(input: &str) -> std::io::Result<u64> {
         Ok(input.split_whitespace().map(solve_line).sum())
     }
