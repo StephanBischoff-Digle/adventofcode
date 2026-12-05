@@ -1,0 +1,19 @@
+use std::fs;
+use std::io;
+
+mod common;
+mod part1;
+mod part2;
+
+use common::Solver;
+use part1::Part1;
+use part2::Part2;
+
+fn main() -> io::Result<()> {
+    let input = fs::read_to_string("input.txt")?;
+
+    println!("Part 1: {}", Part1::solve(&input)?);
+    println!("Part 2: {}", Part2::solve(&input)?);
+
+    Ok(())
+}
